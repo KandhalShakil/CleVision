@@ -2,6 +2,8 @@
 
 A modern, responsive single-page web application featuring a beautiful landing page and a JavaScript-based product filtering module.
 
+**Live Demo:** [https://cle-vision-git-main-kandhal-shakils-projects-0ea51f7c.vercel.app/](https://cle-vision-git-main-kandhal-shakils-projects-0ea51f7c.vercel.app/)
+
 ## Tech Stack
 - HTML5
 - Tailwind CSS (via CDN)
