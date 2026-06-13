@@ -1,0 +1,10 @@
+# Development
+node_modules/
+.DS_Store
+.vscode/
+*.log
+
+# OS generated files
+Thumbs.db
+ehthumbs.db
+.Trash-1000
