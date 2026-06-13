@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #productGrid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .card {
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #eee;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <button id="sortBtn" onclick="sort()">
+        Sort by Price (Ascending)
+    </button>
+
+    <div id="productGrid"></div>
+</body>
+<Script>
+    const products = [
+        { name: "Laptop", price: 45000, inStock: true, category: "electronics" },
+        { name: "Shirt", price: 1200, inStock: false, category: "clothing" },
+        { name: "Phone", price: 25000, inStock: true, category: "electronics" },
+        { name: "Shoes", price: 3500, inStock: true, category: "clothing" },
+        { name: "Tablet", price: 18000, inStock: false, category: "electronics" },
+        { name: "Watch", price: 8000, inStock: true, category: "accessories" },
+        { name: "Bag", price: 2200, inStock: true, category: "accessories" },
+        { name: "Headphones", price: 3000, inStock: true, category: "electronics" }
+    ];
+
+    const filteredProducts = products.filter(
+        product => product.inStock && product.price < 10000
+    );
+
+    console.log(filteredProducts)
+    const groupedProducts = filteredProducts.reduce((acc, product) => {
+        if (!acc[product.category]) {
+            acc[product.category] = [];
+        }
+
+        acc[product.category].push(product);
+        return acc;
+    }, {});
+
+    console.log(groupedProducts);
+
+    const totalValue = filteredProducts.reduce(
+        (sum, product) => sum + product.price,
+        0
+    );
+
+    console.log(totalValue);
+
+    const productGrid = document.getElementById("productGrid");
+    const sortBtn = document.getElementById("sortBtn");
+
+    let ascending = true;
+
+    let inStockProducts = products.filter(
+        product => product.inStock
+    );
+
+    function renderProducts(productList) {
+        productGrid.innerHTML = "";
+
+        productList.forEach(product => {
+            const card = document.createElement("div");
+            card.innerHTML = `<div class="card">
+                <h3>${product.name}</h3>
+                <p>${product.price.toLocaleString("en-IN", {
+                style: "currency",
+                currency: "INR"
+            })}</p>
+                <span class="badge">
+                ${product.category}
+                </span>
+                </div>`;
+
+            productGrid.appendChild(card);
+        });
+    }
+
+    renderProducts(inStockProducts);
+
+    function sort(){
+        ascending = !ascending;
+
+        inStockProducts.sort((a, b) =>
+            ascending
+                ? a.price - b.price
+                : b.price - a.price);
+                 sortBtn.textContent = ascending
+            ? "Sort by Price (Ascending)"
+            : "Sort by Price (Descending)";
+
+        renderProducts(inStockProducts);
+    }
+</Script>
+
+</html>
